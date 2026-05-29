@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>民生社區精忠里 — 智慧鄰里通報網</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #C0392B;
+    --red-dark: #96281B;
+    --red-light: #F1948A;
+    --gold: #D4AC0D;
+    --gold-light: #F9E79F;
+    --ink: #1C1C1E;
+    --ink-soft: #3D3D3F;
+    --paper: #FAF7F2;
+    --paper-warm: #F5EFE6;
+    --paper-card: #FFFDF9;
+    --border: #E0D8CC;
+    --green: #1E8449;
+    --shadow: 0 4px 24px rgba(0,0,0,0.10);
+    --shadow-lg: 0 8px 40px rgba(0,0,0,0.16);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--red);
+    background-image: repeating-linear-gradient(
+      0deg, transparent, transparent 2px, rgba(0,0,0,0.04) 2px, rgba(0,0,0,0.04) 4px
+    );
+    color: white;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.25);
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .header-title {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .header-title .main-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.35rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  }
+
+  .header-title .sub-title {
+    font-size: 0.72rem;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    opacity: 0.85;
+    margin-top: 2px;
+  }
+
+  .header-badge {
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.06em;
+    margin-left: 10px;
+    vertical-align: middle;
+    display: inline-block;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn {
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    transition: all 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-white {
+    background: white;
+    color: var(--red);
+  }
+  .btn-white:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .btn-gold {
+    background: var(--gold);
+    color: var(--ink);
+  }
+  .btn-gold:hover { background: #b8960b; transform: translateY(-1px); }
+
+  .btn-red {
+    background: var(--red);
+    color: white;
+    border: 2px solid white;
+  }
+  .btn-red:hover { background: var(--red-dark); }
+
+  .btn-green {
+    background: var(--green);
+    color: white;
+  }
+  .btn-green:hover { background: #155d33; }
+
+  .btn-gray {
+    background: #e0d8cc;
+    color: var(--ink-soft);
+  }
+  .btn-gray:hover { background: #ccc4b8; }
+
+  .btn-danger {
+    background: #e74c3c;
+    color: white;
+    padding: 4px 10px;
+    font-size: 0.72rem;
+    border-radius: 6px;
+  }
+  .btn-danger:hover { background: #c0392b; }
+
+  .admin-chip {
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.06em;
+  }
+
+  /* MAIN LAYOUT */
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 20px 60px;
+  }
+
+  /* ZONE HEADERS */
+  .zone-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+
+  .zone-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .zone-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+  }
+
+  .zone-icon-red { background: var(--red); }
+  .zone-icon-green { background: var(--green); }
+
+  .zone-label {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .zone-sub {
+    font-size: 0.75rem;
+    color: #888;
+    margin-top: 1px;
+  }
+
+  /* DIVIDER */
+  .zone-divider {
+    border: none;
+    border-top: 2px solid var(--border);
+    margin: 36px 0;
+    position: relative;
+  }
+
+  .zone-divider::after {
+    content: '⬡';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--paper);
+    padding: 0 12px;
+    color: var(--border);
+    font-size: 1rem;
+  }
+
+  /* CAROUSEL */
+  .carousel-wrapper {
+    position: relative;
+  }
+
+  .carousel-track-container {
+    overflow: hidden;
+    border-radius: 16px;
+  }
+
+  .carousel-track {
+    display: flex;
+    transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    gap: 0;
+  }
+
+  .announcement-card {
+    min-width: 100%;
+    background: var(--paper-card);
+    border-radius: 16px;
+    border: 2px solid var(--red-light);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .announcement-card .card-top-bar {
+    background: var(--red);
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+  }
+
+  .announcement-card .card-body {
+    padding: 28px 32px 32px;
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+  }
+
+  .announcement-card .card-text {
+    flex: 1;
+  }
+
+  .announcement-card .card-img-wrap {
+    width: 220px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--paper-warm);
+    max-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .announcement-card .card-img-wrap img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+
+  .announcement-card h2 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--red-dark);
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+
+  .announcement-card p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--ink-soft);
+    white-space: pre-wrap;
+  }
+
+  .announcement-card .card-meta {
+    margin-top: 18px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 0.78rem;
+    color: #888;
+    align-items: center;
+  }
+
+  .meta-tag {
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+  }
+
+  .carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid var(--border);
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: all 0.18s;
+  }
+  .carousel-btn:hover { background: var(--gold-light); border-color: var(--gold); }
+  .carousel-btn.prev { left: -20px; }
+  .carousel-btn.next { right: -20px; }
+
+  .carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--border);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .dot.active {
+    background: var(--red);
+    width: 22px;
+    border-radius: 4px;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    color: #aaa;
+    font-size: 0.92rem;
+    background: var(--paper-card);
+    border-radius: 16px;
+    border: 2px dashed var(--border);
+  }
+
+  .empty-state .empty-icon { font-size: 2.5rem; margin-bottom: 10px; }
+
+  /* MASONRY GRID */
+  .report-grid {
+    columns: 3;
+    column-gap: 18px;
+  }
+
+  @media (max-width: 900px) {
+    .report-grid { columns: 2; }
+    .announcement-card .card-body { flex-direction: column; }
+    .announcement-card .card-img-wrap { width: 100%; }
+  }
+
+  @media (max-width: 560px) {
+    .report-grid { columns: 1; }
+    .header-title .main-title { font-size: 1rem; }
+    .carousel-btn.prev { left: -12px; }
+    .carousel-btn.next { right: -12px; }
+  }
+
+  .report-card {
+    break-inside: avoid;
+    background: var(--paper-card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    margin-bottom: 18px;
+    transition: transform 0.18s, box-shadow 0.18s;
+  }
+
+  .report-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+  }
+
+  .report-card img {
+    width: 100%;
+    max-height: 200px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .report-card .rc-body {
+    padding: 14px 16px 16px;
+  }
+
+  .report-card .rc-desc {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    margin-bottom: 10px;
+    white-space: pre-wrap;
+  }
+
+  .report-card .rc-meta {
+    font-size: 0.72rem;
+    color: #aaa;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .rc-location {
+    color: var(--red);
+    font-weight: 700;
+    font-size: 0.78rem;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+
+  .rc-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+  }
+
+  /* MODALS */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--paper-card);
+    border-radius: 18px;
+    padding: 32px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: var(--shadow-lg);
+    animation: modalIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.88) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .modal h3 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+    letter-spacing: 0.04em;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: white;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.88rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.18s;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: var(--red);
+  }
+
+  .form-group textarea {
+    min-height: 90px;
+    resize: vertical;
+  }
+
+  .form-row {
+    display: flex;
+    gap: 12px;
+  }
+
+  .form-row .form-group { flex: 1; }
+
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 20px;
+  }
+
+  .img-preview {
+    width: 100%;
+    border-radius: 8px;
+    margin-top: 8px;
+    display: none;
+    max-height: 160px;
+    object-fit: cover;
+  }
+
+  .password-hint {
+    font-size: 0.73rem;
+    color: #aaa;
+    margin-top: 4px;
+  }
+
+  .error-msg {
+    color: var(--red);
+    font-size: 0.8rem;
+    margin-top: 6px;
+    display: none;
+  }
+
+  /* NOTIFICATION TOAST */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--ink);
+    color: white;
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    box-shadow: var(--shadow-lg);
+    z-index: 999;
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .toast.show {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .toast.success { background: var(--green); }
+  .toast.error { background: var(--red); }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* Upload area */
+  .upload-label {
+    display: block;
+    border: 2px dashed var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+    cursor: pointer;
+    color: #aaa;
+    font-size: 0.82rem;
+    transition: border-color 0.18s, background 0.18s;
+  }
+  .upload-label:hover { border-color: var(--red); background: #fff5f5; color: var(--red); }
+  .upload-label input { display: none; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="header-title">
+      <div class="main-title">
+        🏘️ 民生社區精忠里
+        <span class="header-badge">Taipei</span>
+      </div>
+      <div class="sub-title">智慧鄰里通報網 · Smart Community Board &amp; Report Network</div>
+    </div>
+    <div class="header-actions" id="headerActions">
+      <button class="btn btn-gold" onclick="openAdminLogin()">🔑 里長登入</button>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main>
+
+  <!-- CHIEF'S ZONE -->
+  <div class="zone-header">
+    <div class="zone-title">
+      <div class="zone-icon zone-icon-red">📢</div>
+      <div>
+        <div class="zone-label">里長重要公告</div>
+        <div class="zone-sub">Official Announcements by Village Chief</div>
+      </div>
+    </div>
+    <button class="btn btn-red" id="addAnnouncementBtn" style="display:none;" onclick="openAddAnnouncement()">＋ 發布公告</button>
+  </div>
+
+  <div class="carousel-wrapper" id="carouselWrapper">
+    <button class="carousel-btn prev" onclick="carouselPrev()">‹</button>
+    <div class="carousel-track-container">
+      <div class="carousel-track" id="carouselTrack"></div>
+    </div>
+    <button class="carousel-btn next" onclick="carouselNext()">›</button>
+    <div class="carousel-dots" id="carouselDots"></div>
+  </div>
+  <div id="announcementsEmpty" class="empty-state" style="display:none;">
+    <div class="empty-icon">📋</div>
+    <div>目前尚無公告。里長尚未發布任何訊息。</div>
+    <div style="margin-top:6px;font-size:0.78rem;color:#bbb;">No announcements yet.</div>
+  </div>
+
+  <hr class="zone-divider">
+
+  <!-- RESIDENTS' ZONE -->
+  <div class="zone-header">
+    <div class="zone-title">
+      <div class="zone-icon zone-icon-green">📍</div>
+      <div>
+        <div class="zone-label">里民即時通報區</div>
+        <div class="zone-sub">Community Reports from Residents</div>
+      </div>
+    </div>
+    <button class="btn btn-green" onclick="openAddReport()">＋ 新增通報</button>
+  </div>
+
+  <div class="report-grid" id="reportGrid"></div>
+  <div id="reportsEmpty" class="empty-state" style="display:none;">
+    <div class="empty-icon">🐀</div>
+    <div>目前尚無通報。有問題請按「新增通報」。</div>
+    <div style="margin-top:6px;font-size:0.78rem;color:#bbb;">No reports yet. Be the first to report an issue!</div>
+  </div>
+
+</main>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- LOADING OVERLAY -->
+<div id="loadingOverlay" style="display:flex;position:fixed;inset:0;background:rgba(250,247,242,0.95);z-index:500;align-items:center;justify-content:center;flex-direction:column;gap:16px;">
+  <div style="font-size:2.5rem;animation:spin 1.2s linear infinite;">⚙️</div>
+  <div style="font-family:'Noto Serif TC',serif;font-size:1.1rem;color:var(--red);font-weight:700;">載入社區資料中…</div>
+  <div style="font-size:0.78rem;color:#aaa;">Loading community data</div>
+</div>
+<style>@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}</style>
+
+<!-- MODAL: Admin Login -->
+<div class="modal-overlay" id="adminLoginModal">
+  <div class="modal">
+    <h3>🔑 里長登入 Village Chief Login</h3>
+    <div class="form-group">
+      <label>管理員密碼 Admin Password</label>
+      <input type="password" id="adminPasswordInput" placeholder="請輸入里長密碼…" onkeydown="if(event.key==='Enter')doAdminLogin()">
+      <div class="password-hint">僅限里長使用 · For Village Chief only</div>
+      <div class="error-msg" id="adminLoginError">密碼錯誤，請再試一次。</div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-gray" onclick="closeModal('adminLoginModal')">取消</button>
+      <button class="btn btn-gold" onclick="doAdminLogin()">登入</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Add Announcement (Admin) -->
+<div class="modal-overlay" id="addAnnouncementModal">
+  <div class="modal">
+    <h3>📢 發布里長公告</h3>
+    <div class="form-group">
+      <label>公告標題 Title</label>
+      <input type="text" id="annTitle" placeholder="例：精忠里環境清潔公告">
+    </div>
+    <div class="form-group">
+      <label>公告內容 Content</label>
+      <textarea id="annContent" placeholder="請輸入公告內容…"></textarea>
+    </div>
+    <div class="form-group">
+      <label>附加圖片 Image (選填)</label>
+      <label class="upload-label">
+        📎 點擊上傳圖片 Click to upload
+        <input type="file" accept="image/*" id="annImageInput" onchange="previewImage(this, 'annImagePreview')">
+      </label>
+      <img id="annImagePreview" class="img-preview">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-gray" onclick="closeModal('addAnnouncementModal')">取消</button>
+      <button class="btn btn-red" onclick="submitAnnouncement()">發布公告</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Delete Code Confirmation -->
+<div class="modal-overlay" id="deleteCodeModal">
+  <div class="modal" style="max-width:380px;">
+    <h3>🗑 刪除通報</h3>
+    <p style="font-size:0.85rem;color:#888;margin-bottom:18px;line-height:1.6;">請輸入您當初送出通報時獲得的 6 位數刪除密碼。<br><span style="font-size:0.78rem;">Enter the 6-digit delete code you received when submitting.</span></p>
+    <div class="form-group">
+      <label>刪除密碼 Delete Code</label>
+      <input type="text" id="deleteCodeInput" maxlength="6" placeholder="例：482951" onkeydown="if(event.key==='Enter')confirmDeleteReport()">
+      <div class="error-msg" id="deleteCodeError">密碼錯誤，請再試一次。</div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-gray" onclick="closeModal('deleteCodeModal')">取消</button>
+      <button class="btn btn-danger" style="padding:8px 18px;font-size:0.82rem;border-radius:8px;" onclick="confirmDeleteReport()">確認刪除</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Delete Code Display (shown after submission) -->
+<div class="modal-overlay" id="deleteCodeShowModal">
+  <div class="modal" style="max-width:380px;text-align:center;">
+    <div style="font-size:2.5rem;margin-bottom:10px;">✅</div>
+    <h3 style="justify-content:center;margin-bottom:8px;">通報已送出！</h3>
+    <p style="font-size:0.85rem;color:#888;margin-bottom:20px;line-height:1.6;">請記下以下密碼，日後若想刪除此通報，需要輸入此碼。<br><span style="font-size:0.78rem;">Save this code if you want to delete your report later.</span></p>
+    <div style="background:var(--paper-warm);border:2px dashed var(--border);border-radius:12px;padding:18px 24px;margin-bottom:20px;">
+      <div style="font-size:0.75rem;color:#aaa;margin-bottom:6px;letter-spacing:0.1em;">您的刪除密碼 YOUR DELETE CODE</div>
+      <div id="deleteCodeDisplay" style="font-family:'Noto Serif TC',serif;font-size:2rem;font-weight:900;letter-spacing:0.2em;color:var(--red);"></div>
+    </div>
+    <p style="font-size:0.72rem;color:#bbb;margin-bottom:20px;">⚠️ 此密碼不會再次顯示，請妥善保存。This code won't be shown again.</p>
+    <button class="btn btn-green" style="width:100%;" onclick="closeModal('deleteCodeShowModal')">我已記下，關閉 Got it!</button>
+  </div>
+</div>
+
+<!-- MODAL: Add Report (Resident) -->
+<div class="modal-overlay" id="addReportModal">
+  <div class="modal">
+    <h3>📍 新增里民通報</h3>
+    <div class="form-group">
+      <label>問題描述 Description</label>
+      <textarea id="repDesc" placeholder="例：在富錦街公園旁看到老鼠出沒，請注意環境衛生…"></textarea>
+    </div>
+    <div class="form-group">
+      <label>📍 地點 Location</label>
+      <input type="text" id="repLocation" placeholder="例：民生東路五段 88 號對面">
+    </div>
+    <div class="form-group">
+      <label>附加照片 Photo (選填)</label>
+      <label class="upload-label">
+        📸 點擊上傳照片 Click to upload
+        <input type="file" accept="image/*" id="repImageInput" onchange="previewImage(this, 'repImagePreview')">
+      </label>
+      <img id="repImagePreview" class="img-preview">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-gray" onclick="closeModal('addReportModal')">取消</button>
+      <button class="btn btn-green" onclick="submitReport()">送出通報</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ========================
+// STATE
+// ========================
+const ADMIN_PASSWORD = '16881688';
+let isAdmin = false;
+
+// ========================
+// JSONBIN CONFIG
+// ========================
+const BIN_ID = '6a195280ddf5aa59f7736661';
+const API_KEY = '$2a$10$SV2GzSNPaVR5PwTnnHQrHu/3m8lwRfa4sEONWV.4BM1N7XK18.9PC';
+const BIN_URL = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
+
+let announcements = [];
+let reports = [];
+let nextId = 100;
+let isSaving = false;
+
+async function loadData() {
+  showLoadingOverlay(true);
+  try {
+    const res = await fetch(BIN_URL + '/latest', {
+      headers: { 'X-Master-Key': API_KEY }
+    });
+    const json = await res.json();
+    const data = json.record;
+    announcements = data.announcements || [];
+    reports = data.reports || [];
+    nextId = data.nextId || 100;
+  } catch (e) {
+    console.error('Failed to load data:', e);
+    showToast('無法載入資料，請重新整理。', 'error');
+  }
+  showLoadingOverlay(false);
+  renderAll();
+}
+
+async function saveData() {
+  if (isSaving) return;
+  isSaving = true;
+  try {
+    await fetch(BIN_URL, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Master-Key': API_KEY
+      },
+      body: JSON.stringify({ announcements, reports, nextId })
+    });
+  } catch (e) {
+    console.error('Failed to save data:', e);
+    showToast('儲存失敗，請再試一次。', 'error');
+  }
+  isSaving = false;
+}
+
+function showLoadingOverlay(show) {
+  document.getElementById('loadingOverlay').style.display = show ? 'flex' : 'none';
+}
+
+// ========================
+// AUTH
+// ========================
+function openAdminLogin() {
+  document.getElementById('adminPasswordInput').value = '';
+  document.getElementById('adminLoginError').style.display = 'none';
+  openModal('adminLoginModal');
+}
+
+function doAdminLogin() {
+  const pw = document.getElementById('adminPasswordInput').value;
+  if (pw === ADMIN_PASSWORD) {
+    isAdmin = true;
+    closeModal('adminLoginModal');
+    updateHeaderForAdmin();
+    renderAll();
+    showToast('✅ 里長身份驗證成功！歡迎光臨。', 'success');
+  } else {
+    document.getElementById('adminLoginError').style.display = 'block';
+    document.getElementById('adminPasswordInput').focus();
+  }
+}
+
+function doAdminLogout() {
+  isAdmin = false;
+  updateHeaderForAdmin();
+  renderAll();
+  showToast('已登出里長帳號。', '');
+}
+
+function updateHeaderForAdmin() {
+  const h = document.getElementById('headerActions');
+  const btn = document.getElementById('addAnnouncementBtn');
+  if (isAdmin) {
+    h.innerHTML = `
+      <span class="admin-chip">👑 里長模式</span>
+      <button class="btn btn-white" onclick="doAdminLogout()">登出</button>
+    `;
+    btn.style.display = 'inline-flex';
+  } else {
+    h.innerHTML = `<button class="btn btn-gold" onclick="openAdminLogin()">🔑 里長登入</button>`;
+    btn.style.display = 'none';
+  }
+}
+
+// ========================
+// CAROUSEL
+// ========================
+let currentSlide = 0;
+
+function renderAnnouncements() {
+  const track = document.getElementById('carouselTrack');
+  const dots = document.getElementById('carouselDots');
+  const empty = document.getElementById('announcementsEmpty');
+  const wrapper = document.getElementById('carouselWrapper');
+
+  if (announcements.length === 0) {
+    wrapper.style.display = 'none';
+    empty.style.display = 'block';
+    return;
+  }
+
+  wrapper.style.display = 'block';
+  empty.style.display = 'none';
+
+  track.innerHTML = announcements.map((a, i) => `
+    <div class="announcement-card">
+      <div class="card-top-bar">
+        <span>📢 里長公告 #${i + 1}</span>
+        <span>${formatDate(a.timestamp)}</span>
+        ${isAdmin ? `<button class="btn-danger" onclick="deleteAnnouncement(${a.id})">🗑 刪除</button>` : ''}
+      </div>
+      <div class="card-body">
+        <div class="card-text">
+          <h2>${escHtml(a.title)}</h2>
+          <p>${escHtml(a.content)}</p>
+          <div class="card-meta">
+            <span class="meta-tag">📅 ${formatDate(a.timestamp)}</span>
+            <span class="meta-tag">🏛 精忠里里長</span>
+          </div>
+        </div>
+        ${a.image ? `<div class="card-img-wrap"><img src="${a.image}" alt="公告圖片"></div>` : ''}
+      </div>
+    </div>
+  `).join('');
+
+  dots.innerHTML = announcements.map((_, i) =>
+    `<div class="dot ${i === currentSlide ? 'active' : ''}" onclick="goToSlide(${i})"></div>`
+  ).join('');
+
+  goToSlide(Math.min(currentSlide, announcements.length - 1));
+}
+
+function goToSlide(n) {
+  currentSlide = Math.max(0, Math.min(n, announcements.length - 1));
+  document.getElementById('carouselTrack').style.transform = `translateX(-${currentSlide * 100}%)`;
+  const dots = document.getElementById('carouselDots').children;
+  for (let i = 0; i < dots.length; i++) {
+    dots[i].className = 'dot' + (i === currentSlide ? ' active' : '');
+  }
+}
+
+function carouselPrev() { goToSlide(currentSlide - 1); }
+function carouselNext() { goToSlide(currentSlide + 1); }
+
+// ========================
+// REPORTS GRID
+// ========================
+function renderReports() {
+  const grid = document.getElementById('reportGrid');
+  const empty = document.getElementById('reportsEmpty');
+
+  if (reports.length === 0) {
+    grid.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  grid.innerHTML = reports.map(r => `
+    <div class="report-card">
+      ${r.image ? `<img src="${r.image}" alt="通報照片">` : ''}
+      <div class="rc-body">
+        <div class="rc-location">📍 ${escHtml(r.location || '未提供地點')}</div>
+        <div class="rc-desc">${escHtml(r.desc)}</div>
+        <div class="rc-footer">
+          <div class="rc-meta">
+            <span>🕐 ${formatDate(r.timestamp)}</span>
+          </div>
+          ${isAdmin
+            ? `<button class="btn-danger" onclick="deleteReport(${r.id})">🗑 刪除</button>`
+            : `<button class="btn-danger" onclick="promptDeleteReport(${r.id})" title="需要您的刪除密碼">🗑 刪除</button>`
+          }
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderAll() {
+  renderAnnouncements();
+  renderReports();
+}
+
+// ========================
+// ADD ANNOUNCEMENT
+// ========================
+function openAddAnnouncement() {
+  document.getElementById('annTitle').value = '';
+  document.getElementById('annContent').value = '';
+  document.getElementById('annImageInput').value = '';
+  document.getElementById('annImagePreview').style.display = 'none';
+  openModal('addAnnouncementModal');
+}
+
+function submitAnnouncement() {
+  const title = document.getElementById('annTitle').value.trim();
+  const content = document.getElementById('annContent').value.trim();
+  if (!title || !content) { showToast('請填寫標題與內容。', 'error'); return; }
+
+  const imgFile = document.getElementById('annImageInput').files[0];
+  if (imgFile) {
+    readImageAsDataURL(imgFile, (dataUrl) => {
+      pushAnnouncement(title, content, dataUrl);
+    });
+  } else {
+    pushAnnouncement(title, content, null);
+  }
+}
+
+async function pushAnnouncement(title, content, image) {
+  announcements.unshift({ id: nextId++, title, content, image, timestamp: new Date().toISOString() });
+  currentSlide = 0;
+  closeModal('addAnnouncementModal');
+  renderAnnouncements();
+  showToast('⏳ 公告發布中…', '');
+  await saveData();
+  showToast('✅ 公告已發布！', 'success');
+}
+
+async function deleteAnnouncement(id) {
+  announcements = announcements.filter(a => a.id !== id);
+  currentSlide = 0;
+  renderAnnouncements();
+  await saveData();
+  showToast('公告已刪除。', '');
+}
+
+// ========================
+// ADD REPORT
+// ========================
+function openAddReport() {
+  document.getElementById('repDesc').value = '';
+  document.getElementById('repLocation').value = '';
+  document.getElementById('repImageInput').value = '';
+  document.getElementById('repImagePreview').style.display = 'none';
+  openModal('addReportModal');
+}
+
+function submitReport() {
+  const desc = document.getElementById('repDesc').value.trim();
+  const location = document.getElementById('repLocation').value.trim();
+  if (!desc) { showToast('請填寫問題描述。', 'error'); return; }
+
+  const imgFile = document.getElementById('repImageInput').files[0];
+  if (imgFile) {
+    readImageAsDataURL(imgFile, (dataUrl) => {
+      pushReport(desc, location, dataUrl);
+    });
+  } else {
+    pushReport(desc, location, null);
+  }
+}
+
+async function pushReport(desc, location, image) {
+  const deleteCode = String(Math.floor(100000 + Math.random() * 900000));
+  reports.unshift({ id: nextId++, desc, location, image, timestamp: new Date().toISOString(), deleteCode });
+  closeModal('addReportModal');
+  renderReports();
+  document.getElementById('deleteCodeDisplay').textContent = deleteCode;
+  openModal('deleteCodeShowModal');
+  await saveData();
+}
+
+let pendingDeleteId = null;
+
+function promptDeleteReport(id) {
+  pendingDeleteId = id;
+  document.getElementById('deleteCodeInput').value = '';
+  document.getElementById('deleteCodeError').style.display = 'none';
+  openModal('deleteCodeModal');
+  setTimeout(() => document.getElementById('deleteCodeInput').focus(), 100);
+}
+
+async function confirmDeleteReport() {
+  const entered = document.getElementById('deleteCodeInput').value.trim();
+  const report = reports.find(r => r.id === pendingDeleteId);
+  if (!report) { closeModal('deleteCodeModal'); return; }
+  if (entered === report.deleteCode) {
+    reports = reports.filter(r => r.id !== pendingDeleteId);
+    pendingDeleteId = null;
+    closeModal('deleteCodeModal');
+    renderReports();
+    await saveData();
+    showToast('通報已成功刪除。', 'success');
+  } else {
+    document.getElementById('deleteCodeError').style.display = 'block';
+    document.getElementById('deleteCodeInput').select();
+  }
+}
+
+async function deleteReport(id) {
+  reports = reports.filter(r => r.id !== id);
+  renderReports();
+  await saveData();
+  showToast('通報已刪除。', '');
+}
+
+// ========================
+// UTILS
+// ========================
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) overlay.classList.remove('open');
+  });
+});
+
+function previewImage(input, previewId) {
+  const file = input.files[0];
+  const preview = document.getElementById(previewId);
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = e => { preview.src = e.target.result; preview.style.display = 'block'; };
+    reader.readAsDataURL(file);
+  }
+}
+
+function readImageAsDataURL(file, cb) {
+  const reader = new FileReader();
+  reader.onload = e => cb(e.target.result);
+  reader.readAsDataURL(file);
+}
+
+function formatDate(iso) {
+  const d = new Date(iso);
+  const now = new Date();
+  const diff = Math.floor((now - d) / 1000);
+  if (diff < 60) return '剛剛';
+  if (diff < 3600) return `${Math.floor(diff / 60)} 分鐘前`;
+  if (diff < 86400) return `${Math.floor(diff / 3600)} 小時前`;
+  if (diff < 86400 * 7) return `${Math.floor(diff / 86400)} 天前`;
+  return d.toLocaleDateString('zh-TW', { year: 'numeric', month: 'long', day: 'numeric' });
+}
+
+function escHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+let toastTimer;
+function showToast(msg, type = '') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (type ? ' ' + type : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.className = 'toast'; }, 3200);
+}
+
+// ========================
+// INIT
+// ========================
+loadData();
+</script>
+</body>
+</html>
